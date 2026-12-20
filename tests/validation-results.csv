@@ -1,0 +1,4 @@
+test_id,scenario,input_file,expected_result,observed_result,exit_code,test_status
+T01,Normal CSV with 24 records,data/working/working-output.csv,Validation successful with 24 records,Validation successful with 24 records,0,PASS
+T02,Empty CSV file,tests/empty-input.csv,Reject empty CSV with error message,CSV file is empty,1,PASS
+T03,Negative duration value,tests/invalid-input.csv,Reject negative duration with row error,Row 2 duration_seconds cannot be negative,1,PASS
