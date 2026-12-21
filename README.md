@@ -22,9 +22,15 @@ text
 swynex-devops-task-01/
 ├── data/
 │   ├── original/
+│   │   ├── practice-data.csv
+│   │   └── data-dictionary.csv
 │   └── working/
+│       └── working-output.csv
 ├── tests/
-│   └── validation-template.csv
+│   ├── validation-template.csv
+│   ├── validation-results.csv
+│   ├── empty-input.csv
+│   └── invalid-input.csv
 ├── docs/
 │   └── workflow-diagram.md
 ├── scripts/
@@ -37,65 +43,127 @@ swynex-devops-task-01/
 
 ### 4. Git Branch Workflow
 
-The project uses three branches:
+The project uses three main branches:
 
-- `main` — protected release branch.
+- `main` — release branch.
 - `develop` — integration branch.
-- `feature/csv-validation` — development of CSV validation.
+- `feature/csv-validation-implementation` — CSV validation implementation.
 
-Changes are developed in the feature branch and submitted through pull requests before reaching the release branch.
+Development changes are committed to a feature branch and integrated through pull requests.
+
+Workflow:
+
+1. Develop changes in a feature branch.
+2. Create a pull request into `develop`.
+3. Review and merge the feature.
+4. Create a pull request from `develop` into `main`.
+5. Merge after review and checks.
+
+The GitHub repository has a ruleset configured for the `main` branch.
 
 ### 5. Data Handling
 
-- Original practice data is stored separately in `data/original/`.
+- Original practice data is stored in `data/original/`.
 - Working copies are stored in `data/working/`.
 - Original input files are preserved unchanged.
 - Only synthetic practice data is used.
 - No production systems, credentials, or personal information are used.
+- Invalid test data is maintained separately from the original dataset.
 
-### 6. Validation Plan
+### 6. CSV Validation Implementation
 
-The project covers three test scenarios:
+A Python script is implemented at:
 
-| Test ID | Scenario | Expected result |
-|---|---|---|
-| T01 | Normal CSV input | Valid input accepted |
-| T02 | Empty or missing input | Validation error reported |
-| T03 | Negative duration value | Constraint violation reported |
+` scripts/validate_csv.py `
 
-Actual results and evidence will be recorded in `tests/validation-template.csv`.
+The validator checks:
+
+- Required CSV column headers.
+- Non-empty `run_id` values.
+- Integer values in `duration_seconds`.
+- Non-negative duration values.
+- Missing and empty input files.
+
+Invalid records are reported without automatically modifying the input.
 
 ### 7. Execution
 
-CSV validation will be performed using the Python script:
+Run the validator from the repository root using PowerShell:
 
 powershell
-python scripts/validate_csv.py
+python .\scripts\validate_csv.py
 
 
-### 8. Project Status
+Expected successful output:
 
-- [x] Project folder and repository created
-- [x] Original practice data added
-- [x] Data dictionary added
-- [x] Input assumptions documented
-- [x] Git branches created
-- [ ] CSV validation script completed
-- [ ] Test results recorded
-- [ ] Workflow diagram completed
-- [ ] GitHub branch protection configured
-- [ ] Final documentation and evidence completed
+text
+PASS: CSV validation successful.
+Records validated: 24
 
-### 9. Learning Outcomes
 
-- Git initialization and repository management
-- Branch-based development
-- GitHub remote repository configuration
-- CSV data handling and validation
-- Test documentation
-- Pull request and release workflow
+### 8. Validation Test Results
+
+Three test scenarios were executed.
+
+| Test ID | Scenario | Expected Result | Actual Result |
+|---|---|---|---|
+| T01 | Normal CSV with 24 records | Accept valid input | PASS |
+| T02 | Empty CSV file | Reject empty input | PASS |
+| T03 | Negative duration (-10) | Reject invalid duration | PASS |
+
+Exit codes:
+
+- T01: `0` — successful validation.
+- T02: `1` — expected rejection.
+- T03: `1` — expected rejection.
+
+Detailed results are recorded in:
+
+`tests/validation-results.csv`
+
+### 9. GitHub Repository Workflow
+
+The implementation was integrated through GitHub pull requests.
+
+- PR #1 — README documentation.
+- PR #2 — CSV validation implementation merged into `main`.
+- PR #3 — CSV validation implementation merged into `develop`.
+- PR #4 — `develop` merged into `main`.
+
+The final `main` and `develop` branches were verified to contain the same implementation.
+
+### 10. Project Status
+
+- [x] Project folder and Git repository created.
+- [x] Original practice data added.
+- [x] Data dictionary added.
+- [x] Input assumptions documented.
+- [x] Git branches created.
+- [x] Python CSV validation script implemented.
+- [x] Normal CSV validation tested.
+- [x] Empty CSV validation tested.
+- [x] Negative duration validation tested.
+- [x] Test results recorded.
+- [x] Workflow diagram completed.
+- [x] GitHub branch ruleset configured.
+- [x] Feature and release pull requests merged.
+- [x] Final validation executed on `main`.
+
+### 11. Learning Outcomes
+
+Through this project, I practised:
+
+- Git initialization and repository management.
+- Feature-based branch development.
+- GitHub remote repository configuration.
+- Pull request and merge workflows.
+- CSV data handling and Python validation.
+- Positive and negative test scenarios.
+- Validation result documentation.
+- Repository documentation and release workflow.
 
 ---
 
 **Internship:** Swynex Technologies — DevOps Internship  
-**Task:** Task 01 — Set Up Repository Workflow
+**Task:** Task 01 — Set Up Repository Workflow  
+**Repository:** https://github.com/SanjayWebIT/swynex-devops-task-01
