@@ -18,7 +18,7 @@ The objective is to practice repository management, branch-based development, in
 
 ### 3. Project Structure
 
-text
+```text
 swynex-devops-task-01/
 ├── data/
 │   ├── original/
